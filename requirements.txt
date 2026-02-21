@@ -1,0 +1,10 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+aiosqlite==0.20.0
+sqlalchemy[asyncio]==2.0.36
+faster-whisper==1.1.0
+pyyaml==6.0.2
+python-dateutil==2.9.0
+aiofiles==24.1.0
+# openai-whisper==20240930  # uncomment as fallback if CPU lacks AVX support

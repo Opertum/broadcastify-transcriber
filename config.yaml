@@ -1,0 +1,30 @@
+channels:
+  - id: "7254"
+    name: "Chautauqua County Sheriff and Fire - North / Fredonia Area"
+    stream_url: "https://listen.broadcastify.com/0m6q19dsychwgb7.mp3?nc=18602&xan=xtf9912b41c"
+
+database_path: "~/broadcastify-transcriber/data.db"
+audio_dir:     "~/broadcastify-transcriber/audio/"
+
+# Whisper model selection: tiny.en / base.en / small.en / medium.en
+whisper_model:         "small.en"
+transcription_device:  "cpu"   # "cpu" or "cuda"
+transcription_threads: 4        # 0 = auto-detect
+
+# VOX (voice-activated) capture settings
+# vox_threshold: RMS amplitude (0-32767) above which audio counts as speech.
+#   Typical values: 200 (sensitive) – 500 (less sensitive). Tune if getting
+#   false triggers on squelch noise or missing quiet transmissions.
+vox_threshold:   300
+vox_preroll_ms:  500    # ms of audio captured before the VOX trigger (catches first syllable)
+
+# Silence / duration gates
+silence_duration:         1.5   # seconds of quiet to close a transmission
+min_speech_duration:      2.0   # discard transmissions shorter than this (seconds)
+max_transmission_duration: 30.0  # hard cap per transmission (seconds)
+
+# Set false to delete audio files after successful transcription
+keep_audio: true
+
+web_host: "0.0.0.0"
+web_port: 8081

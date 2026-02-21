@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broadcastify Transcriber</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-title">
+        <span class="logo">◉</span>
+        <h1>Broadcastify Transcriber</h1>
+        <span class="connection-dot" id="connection-dot" title="Disconnected"></span>
+      </div>
+      <div class="stats-bar">
+        <span class="stat"><span class="stat-value" id="stat-total">—</span> total</span>
+        <span class="stat-sep">·</span>
+        <span class="stat"><span class="stat-value" id="stat-today">—</span> today</span>
+        <span class="stat-sep">·</span>
+        <span class="stat"><span class="stat-value" id="stat-pending">—</span> pending</span>
+        <span class="stat-sep">·</span>
+        <span class="stat"><span class="stat-value" id="stat-channels">—</span> channels</span>
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <!-- Sidebar: channel list -->
+      <aside class="sidebar">
+        <div class="sidebar-header">Channels</div>
+        <ul class="channel-list" id="channel-list">
+          <li class="channel-item active" data-channel-id="">
+            <span class="channel-dot"></span>
+            <span class="channel-name">All Channels</span>
+            <span class="channel-count" id="channel-count-all">—</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main: controls + feed -->
+      <main class="main">
+
+        <div class="controls">
+          <div class="search-row">
+            <input type="text" id="search-input" placeholder="Search transcriptions…" autocomplete="off">
+            <div class="date-filters">
+              <input type="date" id="date-from" title="From date">
+              <span class="date-sep">–</span>
+              <input type="date" id="date-to" title="To date">
+            </div>
+            <button id="clear-filters" class="btn-clear">Clear</button>
+          </div>
+          <div class="live-indicator" id="live-indicator">
+            <span class="live-dot"></span>
+            <span>LIVE</span>
+          </div>
+        </div>
+
+        <div id="loading-state" class="empty-state">
+          <div class="spinner"></div>
+          <p>Connecting…</p>
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display:none">
+          <p class="empty-icon">◎</p>
+          <p>No transmissions yet.</p>
+          <p class="empty-sub">Waiting for Broadcastify streams to produce audio…</p>
+        </div>
+
+        <div id="feed"></div>
+
+        <div class="load-more-bar" id="load-more-bar" style="display:none">
+          <button id="load-more" class="btn-load-more">Load more transmissions</button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
